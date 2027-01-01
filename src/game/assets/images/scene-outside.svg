@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+<path fill="#f3eedb" d="M0 0h1600v900H0z"/><path fill="#f5dcc4" d="M0 300h1600v600H0z"/><path fill="#f7bd9f" d="M0 430h1600v470H0z"/><path fill="#f59a79" d="M0 530h1600v370H0z"/>
+<circle cx="470" cy="580" r="110" fill="#fffbf0"/><path fill="#9d909e" d="M0 620c200-70 420-70 640-20s600 40 960-50v350H0z"/><path fill="#66555c" d="M0 690c260-50 560-20 800 0s560-10 800-50v260H0z"/>
+<!-- house -->
+<path fill="#251c2f" d="M1282 190h46v110h-46zM890 352 1120 180l60 44 60-40 200 168h-34v370H924V352z"/><path fill="#412f3d" d="M924 352h316v370H924z"/><path fill="#251c2f" d="m880 356 240-180 130 92v88z"/>
+<path fill="#251c2f" d="M968 400h70v92h-70zM968 548h70v92h-70z"/><path fill="#412f3d" d="M1290 400h70v92h-70zM1290 548h70v92h-70z"/>
+<path fill="none" stroke="#66555c" stroke-width="4" d="M1003 400v92m-35-46h70M1003 548v92m-35-46h70M1325 400v92m-35-46h70M1325 548v92m-35-46h70"/>
+<path fill="#f27050" d="M1118 560h80v162h-80z"/><path fill="none" stroke="#bc3026" stroke-width="2" d="M1128 572h60v62h-60zm0 74h60v64h-60z"/><circle cx="1186" cy="642" r="5" fill="#fff"/>
+<path fill="none" stroke="#56474e" stroke-width="2" d="M940 510h60m-40 14h60m-40-14v14M1210 380h-50m30 14h-50"/>
+<path fill="#412f3d" d="M0 740c300-50 760-30 1000-22s400 0 600-26v208H0z"/><path fill="#c1b9ac" d="M1118 718h80c-20 50-260 80-420 182H460c200-110 600-120 658-182z"/>
+<!-- trees -->
+<g fill="none" stroke="#251c2f" stroke-linecap="round" transform="translate(56 222) scale(.72)"><path stroke-width="16" d="M190 790c10-120-6-220 10-360"/><path stroke-width="8" d="M194 610c-40-40-70-60-90-120m94 60c40-40 60-60 74-130m-76 60c-20-30-40-50-44-90m48 50c14-30 20-50 20-80"/><path stroke-width="4" d="M130 530c-30-4-50-14-70-34m190-12c30-10 40-20 56-44M165 400c-20-10-30-24-36-44"/></g><g fill="none" stroke="#251c2f" stroke-linecap="round"><path stroke-width="12" d="M1500 760c-6-110 10-190-4-310"/><path stroke-width="6" d="M1498 600c-30-30-50-50-56-100m54 50c30-30 50-50 60-100m-60 20c-10-24-20-40-22-70"/></g>
+<g fill="none" stroke="#251c2f" stroke-width="5"><path d="M0 770h420M0 800h400"/><path d="M30 750v80m60-82v82m60-82v82m60-82v82m60-82v82m60-82v82m60-82v82"/></g>
+</svg>

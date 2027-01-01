@@ -1,29 +1,46 @@
-import { Game } from "game-engine/Game";
-
-import assetsImages from "./game/assets/images";
-import assetsSounds from "./game/assets/sounds";
-import { start } from "./game/game";
-import { hideLoader, showLoader } from "./loader/loader";
-
+import "@fontsource/oranienbaum/latin-400.css";
+import "@fontsource/la-belle-aurore/latin-400.css";
 import "./main.css";
-import "./game/game.css";
 
-const game = new Game({
-  resolution: { x: 1600, y: 900 },
-  images: assetsImages,
-  sounds: assetsSounds,
-});
+import { html } from "./engine/dom";
+import { Sounds } from "./engine/Sounds";
+import images from "./game/assets/images";
+import soundPaths from "./game/assets/sounds";
+import { Game } from "./game/Game";
 
-showLoader();
-Promise.all([game.sounds.preload(), game.images.preload()]).then(() => {
-  hideLoader();
+const root = document.querySelector<HTMLElement>("#root")!;
+const sounds = new Sounds();
 
-  start(game);
+await Promise.all([sounds.load(soundPaths), ...Object.values(images).map(loadImage)]);
 
-  // Adjust game size each time screen properties have changed.
-  window.addEventListener("resize", () => game.update());
-  window.addEventListener("orientationchange", () => game.update());
+const game = new Game(sounds);
+const title = html("section", { class: "title" });
+const save = Game.save;
 
-  // Append game to the DOM.
-  document.querySelector<HTMLElement>("#root")!.appendChild(game.element);
-});
+title.append(html("h1", {}, "Abandoned House"));
+addChoice(save ? "New game" : "Enter", () => game.start());
+
+if (save) {
+  addChoice("Continue", () => game.start(save));
+}
+
+game.element.append(title);
+root.replaceChildren(game.element);
+
+function addChoice(text: string, start: () => void) {
+  const button = html("button", { type: "button", class: "choice" }, text);
+
+  button.addEventListener("click", () => {
+    sounds.start();
+    sounds.play("doorOpen");
+    title.remove();
+    start();
+  });
+  title.querySelector("h1")!.after(button);
+}
+
+function loadImage(path: string) {
+  const image = new Image();
+  image.src = path;
+  return image.decode();
+}

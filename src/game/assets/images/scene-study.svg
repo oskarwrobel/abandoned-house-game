@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+<path fill="#d4d1cc" d="M0 0h1600l-290 84H290z"/><path fill="#9d909e" d="M290 84h1020v480H290z"/><path fill="#c6c1ba" d="m0 0 290 84v480L0 880z"/><path fill="#807684" d="m1600 0-290 84v480l290 316z"/><path fill="#412f3d" d="M290 564h1020l290 316v20H0v-20z"/>
+<path fill="#fffbf0" d="M290 528h1020v36H290z"/><path fill="#d4d1cc" d="m0 828 290-300v36L0 880z"/><path fill="#aaa0ab" d="m1600 828-290-300v36l290 316z"/>
+<g fill="#8f8291"><path d="M340 84h14v444h-14zM420 84h14v444h-14zM500 84h14v444h-14zM580 84h14v444h-14zM660 84h14v444h-14zM740 84h14v444h-14zM820 84h14v444h-14zM900 84h14v444h-14zM980 84h14v444h-14zM1060 84h14v444h-14zM1140 84h14v444h-14zM1220 84h14v444h-14z"/></g>
+<!-- rug -->
+<ellipse cx="770" cy="740" rx="430" ry="104" fill="#bc3026"/><ellipse cx="770" cy="736" rx="398" ry="88" fill="none" stroke="#f27050" stroke-width="6"/><ellipse cx="770" cy="736" rx="250" ry="48" fill="#d6503c"/>
+<!-- window -->
+<path fill="#fffbf0" d="M640 134h240v280H640z"/><path fill="#251c2f" d="M654 148h212v252H654z"/><circle cx="808" cy="206" r="30" fill="#fffbf0"/><circle cx="796" cy="198" r="28" fill="#251c2f"/><path fill="#412f3d" d="M654 400v-60l40-34 30 30 26-50 34 48 30-20 52 50v36z"/><path fill="none" stroke="#fffbf0" stroke-width="8" d="M760 148v252M654 270h212"/><path fill="#d4d1cc" d="M626 412h268v14H626z"/>
+<path fill="#f27050" d="M606 120h72c4 110-16 200-52 304h-20zM914 120h-72c-4 110 16 200 52 304h20z"/><path fill="none" stroke="#bc3026" stroke-width="2" d="M628 122c2 120 0 200-10 298M654 122c0 90-4 160-24 244M892 122c-2 120 0 200 10 298M866 122c0 90 4 160 24 244"/><path fill="#412f3d" d="M584 110h352v12H584z"/>
+<!-- bookcase -->
+<path fill="#251c2f" d="M330 190h210v388H330z"/><path fill="#66555c" d="M320 180h210v392H320z"/><path fill="#412f3d" d="M332 192h186v110H332zM332 314h186v110H332zM332 436h186v124H332z"/>
+<path fill="#f27050" d="M340 218h20v84h-20zM424 226h16v76h-16zM372 340h24v84h-24zM470 336h16v88h-16zM340 464h26v96h-26z"/><path fill="#d1c14a" d="M362 210h14v92h-14zM342 330h12v94h-12zM446 476h18v84h-18z"/><path fill="#c1b9ac" d="M380 222h22v80h-22zM400 334h14v90h-14zM488 344h20v80h-20zM370 470h16v90h-16zM468 470h26v90h-26z"/><path fill="#9d909e" d="M404 214h16v88h-16zM356 344h14v80h-14zM418 346h20v78h-20zM390 480h22v80h-22z"/><path fill="#9d909e" d="m462 300-18-82 14-4 20 84z"/>
+<!-- desk -->
+<path fill="#251c2f" d="M600 640h372l20 18H590z"/><path fill="#56474e" d="M612 500h348v146H612z"/><path fill="#66555c" d="M590 482h390v20H590z"/><path fill="#66555c" d="M624 512h100v54H624zM624 574h100v62H624zM848 512h100v54H848zM848 574h100v62H848z"/><path fill="#251c2f" d="M736 512h100v134H736z"/><g fill="#d1c14a"><circle cx="674" cy="539" r="5"/><circle cx="674" cy="605" r="5"/><circle cx="898" cy="539" r="5"/><circle cx="898" cy="605" r="5"/></g>
+<path fill="#fffbf0" d="m726 474 66-4 6 12h-76z"/><path fill="#d1c14a" d="M868 474h56v8h-56z"/><path fill="none" stroke="#d1c14a" stroke-width="6" d="M896 474v-50"/><path fill="#d1c14a" d="M874 390h44l20 40h-84z"/>
+<path fill="#251c2f" d="M640 448h32v34h-32z"/><path fill="none" stroke="#fffbf0" stroke-width="3" d="m662 448 16-46"/>
+<!-- armchair -->
+<ellipse cx="330" cy="792" rx="170" ry="26" fill="#251c2f"/><path fill="#66555c" d="M222 744h18v48h-18zM420 744h18v48h-18z"/><path fill="#bc3026" d="M196 560c0-20 30-24 44-10v200h-32c-10 0-12-8-12-20zM462 560c0-20-30-24-44-10v200h32c10 0 12-8 12-20z"/><path fill="#f27050" d="M222 470c0-60 60-76 108-76s108 16 108 76l-12 280H234z"/><path fill="none" stroke="#bc3026" stroke-width="3" d="M240 476c2-46 46-62 90-62s88 16 90 62l-10 256H250z"/><g fill="#bc3026"><circle cx="290" cy="490" r="5"/><circle cx="330" cy="480" r="5"/><circle cx="370" cy="490" r="5"/><circle cx="310" cy="550" r="5"/><circle cx="350" cy="550" r="5"/><circle cx="330" cy="620" r="5"/></g>
+<!-- clock case -->
+<path fill="#251c2f" d="M1034 634h254l20 20h-280z"/><path fill="#56474e" d="M1040 196 1160 130l120 66v450h-240z"/><path fill="#66555c" d="M1052 204 1160 146l108 58v430h-216z"/><circle cx="1160" cy="300" r="96" fill="#412f3d"/><circle cx="1160" cy="300" r="88" fill="#fffbf0"/><path fill="#251c2f" d="M1094 452h132v166h-132z"/>
+<path fill="#d1c14a" d="M1112 634h18v10h-18z"/><path fill="#f27050" d="M1130 634h78v12h-78z"/><text x="1169" y="644" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="10" letter-spacing="1" fill="#412f3d">POLZAMEX</text>
+</svg>

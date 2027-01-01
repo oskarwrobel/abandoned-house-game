@@ -29,6 +29,7 @@ jobs:
 
       - run: npm ci
       - run: npm run lint
+      - run: npm test
       # The game is served from a subpath of oskarwrobel.pl.
       - run: npm run build -- --base=/abandoned-house
 

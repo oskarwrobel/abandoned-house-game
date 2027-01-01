@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+<path fill="#56474e" d="M0 0h1600l-350 110H350z"/><path fill="#968b7c" d="M350 110h900v490H350z"/>
+<path fill="#aaa298" d="m0 0 350 110v490L0 900z"/><path fill="#807684" d="m1600 0-350 110v490l350 300z"/>
+<path fill="#412f3d" d="M350 600h900l350 300H0z"/>
+<g fill="none" stroke="#7d7265" stroke-width="1.5">
+<path d="M640 480h110m-82 26h120m-96 26h72M668 480v26m52-26v26m-24 0v26m56-26v26M880 210h92m-60 26h100M912 210v26m40-26v26m-24 0v20M470 180h80m-50 24h90M500 180v24m46 0v20"/>
+<path d="m60 690 110-78m-76 92 100-70m-60-3 1 30m40-58 1 32M240 190l80 18m-96 10 100 22m-50-28 1 26"/></g>
+<path fill="#66555c" opacity=".5" d="M1090 110h120c-4 40-16 20-22 70-3 26-20 24-22-4-3-40-20-16-28-30s-30 2-36-10z"/>
+<!-- pipes -->
+<g fill="none" stroke-linejoin="round"><path stroke="#56474e" stroke-width="26" d="M492 300V168h758m-340 0v-58"/><path stroke="#c1b9ac" stroke-width="18" d="M490 298V164h760m-342 0v-54"/><path stroke="#66555c" stroke-width="28" d="M620 164h14m300 0h14m190 0h14"/></g>
+<!-- boiler -->
+<ellipse cx="492" cy="640" rx="130" ry="20" fill="#251c2f"/>
+<path fill="#66555c" d="M420 610h22v34h-22zM540 610h22v34h-22z"/>
+<path fill="#d6503c" d="M388 330c0-44 46-66 104-66s104 22 104 66v290H388z"/><path fill="#f27050" d="M388 330c0-44 46-66 104-66 30 0 50 8 62 20v336H388z"/>
+<path fill="#bc3026" d="M388 346h208v8H388zM388 566h208v8H388z"/>
+<path fill="#412f3d" d="M428 440h112v96H428z"/><path fill="#56474e" d="M436 448h96v80h-96z"/><path fill="#251c2f" d="M446 462h76v6h-76zm0 16h76v6h-76zm0 16h76v6h-76zm0 16h76v6h-76z"/><circle cx="548" cy="488" r="8" fill="#d1c14a"/>
+<circle cx="476" cy="398" r="25" fill="#412f3d"/><circle cx="476" cy="398" r="19" fill="#fffbf0"/><path stroke="#bc3026" stroke-width="3" d="m476 398-11 11"/>
+<!-- fuse box -->
+<path fill="#251c2f" d="M714 268h172v196H714z"/><path fill="#c1b9ac" d="M704 256h172v196H704z"/><path fill="#968b7c" d="M714 266h152v176H714z"/><path fill="#412f3d" d="M724 276h132v104H724z"/>
+<path fill="#66555c" d="M732 284h34v88h-34zM773 284h34v88h-34zM814 284h34v88h-34z"/>
+<path fill="#fffbf0" d="M740 300h18v56h-18zM822 300h18v56h-18z"/><path fill="#f27050" d="M740 320h18v16h-18zM822 320h18v16h-18z"/>
+<path fill="#251c2f" d="M781 296h18v12h-18zM781 348h18v12h-18z"/>
+<path fill="#d1c14a" d="M748 408h14v18h-14z"/><path fill="#f27050" d="M762 408h72v18h-72z"/>
+<text x="798" y="421" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="10" letter-spacing="1" fill="#412f3d">POLZAMEX</text>
+<!-- shelves -->
+<path fill="#56474e" d="M980 352h210v12H980zM980 470h210v12H980z"/><path fill="#d4d1cc" d="M974 344h218v10H974zM974 462h218v10H974z"/>
+<path fill="#9d909e" d="M992 300h34v44h-34zM1146 290h32v54h-32z"/><path fill="#d1c14a" d="M1036 308h30v36h-30zM1002 424h40v38h-40z"/><path fill="#bc3026" d="M1076 296h30v48h-30z"/><path fill="#66555c" d="M1112 312h28v32h-28zM1096 410h34v52h-34z"/><path fill="#9d909e" d="M1052 430h34v32h-34zM1140 426h32v36h-32z"/>
+<path fill="#412f3d" d="M990 292h38v8h-38zM1034 300h34v8h-34zM1074 288h34v8h-34zM1110 304h32v8h-32zM1144 282h36v8h-36zM1000 416h44v8h-44zM1050 422h38v8h-38zM1094 402h38v8h-38zM1138 418h36v8h-36z"/>
+<!-- crate, puddle -->
+<path fill="#251c2f" d="M960 660h190l20 16H980z"/><path fill="#c1b9ac" d="M960 540h170v124H960z"/><path fill="#968b7c" d="M1130 540l34-22v122l-34 24z"/><path fill="#d4d1cc" d="M960 540l34-22h170l-34 22z"/><path fill="none" stroke="#968b7c" stroke-width="2" d="M960 580h170m-170 42h170M982 540v124m126-124v124"/>
+<path fill="#251c2f" d="M560 760c60-26 170-30 220-8s10 50-60 54-210-16-160-46z"/><path fill="#66555c" d="M600 768c30-12 76-14 100-6-30 2-60 2-100 6z"/>
+<!-- bulb -->
+<path stroke="#251c2f" stroke-width="3" d="M800 0v84"/><path fill="#251c2f" d="M791 82h18v16h-18z"/><circle cx="800" cy="110" r="16" fill="#fffbf0"/>
+<!-- the clock somebody scratched into the plaster -->
+<g fill="none" stroke="#fffbf0" stroke-linecap="round" stroke-width="5" transform="matrix(.82 .2 0 1.05 185 400)"><path d="M-6-112C-72-108-112-60-108 2S-58 112 4 110 114 56 110-4 60-116-14-110M-20-104c-50 6-82 46-86 88"/><path d="M0-98v14M50-86l-7 12M86-50 74-43M98 0H84M86 50 74 43M50 86l-7-12M0 98V84M-50 86l7-12M-86 50l12-7M-98 0h14M-86-50l12 7M-50-86l7 12" stroke-width="4"/></g>
+</svg>

@@ -28,6 +28,17 @@ import sceneRoomBasementCloset from "./scene-room-basement-closet.svg?url";
 import sceneRoomBasementClosetClosed from "./scene-room-basement-closet-closed.svg?url";
 import sceneRoomBasementClosetClosedUnlockCode from "./scene-room-basement-closet-closed-unlock-code.svg?url";
 import sceneRoomLight from "./scene-room-light.svg?url";
+import crowbar from "./crowbar.svg?url";
+import fuse from "./fuse.svg?url";
+import hallPaintEmpty from "./hall-paint-empty.svg?url";
+import keyFront from "./key-front.svg?url";
+import keyStudy from "./key-study.svg?url";
+import knife from "./knife.svg?url";
+import man from "./man.svg?url";
+import sceneBox from "./scene-box.svg?url";
+import sceneCellar from "./scene-cellar.svg?url";
+import sceneOutside from "./scene-outside.svg?url";
+import sceneStudy from "./scene-study.svg?url";
 
 export default {
   sceneHall,
@@ -62,4 +73,16 @@ export default {
   board1Crashed,
   board3,
   board3Crashed,
+
+  crowbar,
+  fuse,
+  hallPaintEmpty,
+  keyFront,
+  keyStudy,
+  knife,
+  man,
+  sceneBox,
+  sceneCellar,
+  sceneOutside,
+  sceneStudy,
 };

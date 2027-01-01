@@ -1,16 +1,500 @@
-body,
-html {
+:root {
+  --ink: #412f3d;
+  --night: #120e1a;
+  --paper: #fffbf0;
+  --orange: #f27050;
+}
+
+html,
+body {
   margin: 0;
-  padding: 0;
+  height: 100%;
   background: #000;
+  color: var(--paper);
+  font-family: Oranienbaum, Georgia, serif;
+  overflow: hidden;
   touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+[hidden] {
+  display: none !important;
 }
 
 #root {
+  height: 100dvh;
+  display: grid;
+  place-items: center;
+}
+
+.loader {
+  width: 48px;
+  height: 48px;
+  border: 4px solid;
+  border-color: var(--paper) transparent;
+  border-radius: 50%;
+  animation: loader 1.2s linear infinite;
+}
+
+@keyframes loader {
+  to {
+    rotate: 1turn;
+  }
+}
+
+/* One --u is one unit of the 1600×900 artwork, so the interface scales with the picture. */
+.game {
+  --u: calc(min(100vw, 100dvh * 16 / 9) / 1600);
+
   position: relative;
+  width: calc(1600 * var(--u));
+  height: calc(900 * var(--u));
+  overflow: hidden;
+}
+
+.stage {
+  position: absolute;
+  inset: 0;
+  /* Keeps the blending of the two light canvases inside the stage. */
+  isolation: isolate;
+  transition: opacity 0.35s ease-out;
+
+  &.leaving {
+    opacity: 0;
+    transition: opacity 0.35s ease-in;
+
+    .view,
+    .overlay {
+      scale: 1.22;
+      transition: scale 0.38s ease-in;
+    }
+  }
+}
+
+.view,
+.overlay {
+  position: absolute;
+  inset: 0;
+}
+
+.overlay {
+  pointer-events: none;
+}
+
+.scene {
+  display: block;
   width: 100%;
-  height: 100vh;
+  height: 100%;
+
+  &.shake {
+    animation: shake 0.3s linear;
+  }
+}
+
+@keyframes shake {
+  20% {
+    translate: -0.6% 0.5%;
+  }
+  40% {
+    translate: 0.5% -0.5%;
+  }
+  60% {
+    translate: -0.3% 0.3%;
+  }
+  80% {
+    translate: 0.2% -0.1%;
+  }
+}
+
+.shade,
+.glow {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.shade {
+  mix-blend-mode: multiply;
+}
+
+.glow {
+  mix-blend-mode: screen;
+}
+
+/* Spots */
+
+.hit {
+  fill: transparent;
+}
+
+.decoration {
+  pointer-events: none;
+}
+
+.gone {
+  display: none;
+}
+
+.playing [role="button"] {
+  cursor: pointer;
+}
+
+[role="button"]:focus {
+  outline: none;
+}
+
+[role="button"]:focus-visible .hit {
+  stroke: var(--orange);
+  stroke-width: 5;
+}
+
+.body {
+  transform-box: fill-box;
+}
+
+.portrait .body {
+  transform-origin: 50% 2%;
+  transition: rotate 0.7s cubic-bezier(0.3, 1.7, 0.5, 1);
+}
+
+.portrait.tilted .body {
+  rotate: 30deg;
+}
+
+.key:active .body {
+  translate: 0 3px;
+}
+
+.squeeze .body {
+  transform-origin: 50% 100%;
+  animation: squeeze 0.35s ease-out;
+}
+
+@keyframes squeeze {
+  30% {
+    scale: 1.12 0.72;
+  }
+  70% {
+    scale: 0.95 1.08;
+  }
+}
+
+.spider .body {
+  translate: 0 70px;
+  transition: translate 2.5s ease-in-out;
+}
+
+.spider.scared .body {
+  translate: 0 -24px;
+  transition: translate 0.35s ease-out;
+}
+
+/* His hair is white, and so is the wall behind him. */
+.ghost {
+  filter: brightness(0.72);
+}
+
+.ghost.vanishing {
+  display: block;
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+
+.eyes .body {
+  transform-origin: center;
+  animation: blink 5s infinite;
+}
+
+.eyes.shut .body {
+  animation: none;
+  scale: 1 0;
+  transition: scale 0.12s;
+}
+
+@keyframes blink {
+  0%,
+  92%,
+  100% {
+    scale: 1 1;
+  }
+  96% {
+    scale: 1 0;
+  }
+}
+
+.hand {
+  stroke-linecap: round;
+  transition: transform 0.15s ease-out;
+}
+
+.knob {
+  fill: var(--ink);
+  font: 700 22px sans-serif;
+}
+
+.scrawl {
+  fill: #c44a41;
+  font-family: "La Belle Aurore", cursive;
+}
+
+.handwriting {
+  fill: #251c2f;
+  font-family: "La Belle Aurore", cursive;
+}
+
+.window-view .body {
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 0.65s cubic-bezier(0.5, 0, 0.9, 0.6);
+}
+
+.window-view.raised .body {
+  clip-path: inset(0);
+}
+
+.silhouette {
+  filter: brightness(0);
+}
+
+.last-window {
+  transition: opacity 0.1s;
+
+  &.dark {
+    opacity: 0;
+  }
+}
+
+/* Interface */
+
+.hud {
+  display: none;
+}
+
+.playing .hud {
+  display: block;
+}
+
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: calc(4 * var(--u)) solid var(--orange);
+    outline-offset: calc(3 * var(--u));
+  }
+}
+
+.inventory {
+  position: absolute;
+  top: calc(24 * var(--u));
+  left: calc(24 * var(--u));
   display: flex;
-  align-items: center;
+  gap: calc(12 * var(--u));
+
+  button {
+    width: max(calc(84 * var(--u)), 44px);
+    aspect-ratio: 1;
+    background: var(--paper);
+    touch-action: none;
+    animation: arrive 0.4s cubic-bezier(0.3, 1.6, 0.5, 1);
+
+    &.active {
+      background: #f5c98f;
+      box-shadow: 0 0 0 calc(4 * var(--u)) var(--orange);
+    }
+  }
+
+  img {
+    width: 100%;
+    height: 78%;
+    object-fit: contain;
+    pointer-events: none;
+  }
+}
+
+@keyframes arrive {
+  from {
+    scale: 0;
+  }
+}
+
+.held {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 64px;
+  height: 64px;
+  margin: -32px;
+  object-fit: contain;
+  pointer-events: none;
+  z-index: 1;
+  filter: drop-shadow(0 0 2px var(--paper)) drop-shadow(0 0 2px var(--paper));
+}
+
+.holding .playing * {
+  cursor: grabbing !important;
+}
+
+.menu {
+  position: absolute;
+  top: calc(24 * var(--u));
+  right: calc(24 * var(--u));
+  display: flex;
+  gap: calc(12 * var(--u));
+
+  button {
+    width: max(calc(56 * var(--u)), 40px);
+    aspect-ratio: 1;
+    background: rgb(18 14 26 / 0.7);
+    font-size: max(calc(30 * var(--u)), 18px);
+    line-height: 1;
+  }
+
+  [aria-pressed="false"] {
+    opacity: 0.45;
+    text-decoration: line-through;
+  }
+}
+
+.back {
+  position: absolute;
+  left: calc(1375 * var(--u));
+  top: calc(781 * var(--u));
+  width: calc(130 * var(--u));
+  height: calc(50 * var(--u));
+
+  /* A finger needs more than the picture gives on a phone. */
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -12px;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.caption {
+  position: absolute;
+  bottom: calc(40 * var(--u));
+  left: 50%;
+  translate: -50% 0;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: calc(1000 * var(--u));
+  margin: 0;
+  padding: calc(14 * var(--u)) calc(28 * var(--u));
+  background: rgb(18 14 26 / 0.86);
+  font-size: max(calc(30 * var(--u)), 15px);
+  line-height: 1.3;
+  text-align: center;
+  text-wrap: balance;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s;
+
+  &.visible {
+    opacity: 1;
+  }
+}
+
+.title,
+.ending {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
   justify-content: center;
+  padding-left: calc(110 * var(--u));
+  gap: calc(16 * var(--u));
+  animation: appear 1.4s ease-out;
+}
+
+.title {
+  align-items: center;
+  padding: 0;
+  text-align: center;
+}
+
+.ending {
+  color: var(--ink);
+  justify-content: flex-start;
+  padding-top: calc(64 * var(--u));
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+h1,
+h2 {
+  margin: 0;
+  font-weight: 400;
+  line-height: 1;
+}
+
+h1 {
+  text-shadow: 0 0 calc(30 * var(--u)) var(--night);
+  font-size: calc(190 * var(--u));
+  margin-bottom: calc(50 * var(--u));
+}
+
+h2 {
+  font-size: calc(130 * var(--u));
+}
+
+.ending p {
+  margin: 0;
+  font-size: max(calc(36 * var(--u)), 14px);
+}
+
+.choice {
+  min-width: calc(260 * var(--u));
+  padding: calc(14 * var(--u)) calc(34 * var(--u));
+  background: var(--paper);
+  color: var(--ink);
+  font-size: max(calc(38 * var(--u)), 17px);
+
+  &:hover {
+    background: var(--orange);
+    color: #fff;
+  }
+}
+
+.ending .choice {
+  margin-top: calc(10 * var(--u));
+  background: var(--ink);
+  color: var(--paper);
+
+  &:hover {
+    background: #251c2f;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene.shake,
+  .squeeze .body,
+  .eyes .body {
+    animation: none;
+  }
+
+  .window-view .body {
+    transition: none;
+  }
+
+  .stage.leaving .view {
+    scale: 1;
+  }
 }

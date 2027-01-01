@@ -1,4 +1,3 @@
-import { fileURLToPath, URL } from "node:url";
 import { defineConfig } from "vite";
 import svgo from "vite-plugin-svgo";
 
@@ -29,10 +28,5 @@ export default defineConfig({
   build: {
     // Game assets are imported with ?url and must stay files, as in the previous build.
     assetsInlineLimit: 0,
-  },
-  resolve: {
-    alias: {
-      "game-engine": fileURLToPath(new URL("./src/game-engine", import.meta.url)),
-    },
   },
 });
