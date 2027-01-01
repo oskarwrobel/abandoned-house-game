@@ -25,5 +25,5 @@ Promise.all([game.sounds.preload(), game.images.preload()]).then(() => {
   window.addEventListener("orientationchange", () => game.update());
 
   // Append game to the DOM.
-  document.querySelector("#root").appendChild(game.element);
+  document.querySelector<HTMLElement>("#root")!.appendChild(game.element);
 });

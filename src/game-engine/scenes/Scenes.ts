@@ -1,13 +1,13 @@
 import { Game } from "game-engine/Game";
 
 import { createElement } from "../utils";
-import { Scene, SceneConfig } from "./Scene";
+import { Scene, type SceneConfig } from "./Scene";
 
 export type IdOrScene = string | Scene;
 
 export class Scenes {
   game: Game;
-  current: Scene;
+  current?: Scene;
   element: HTMLElement;
   private sceneById: Map<string, Scene> = new Map();
 
@@ -51,11 +51,13 @@ export class Scenes {
     this.current = idOrScene;
   }
 
-  get(id: string) {
-    if (!this.sceneById.has(id)) {
+  get(id: string): Scene {
+    const scene = this.sceneById.get(id);
+
+    if (!scene) {
       throw new Error("Scene is not defined.");
     }
 
-    return this.sceneById.get(id);
+    return scene;
   }
 }

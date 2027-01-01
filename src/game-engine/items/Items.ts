@@ -1,5 +1,5 @@
 import { Game } from "../Game";
-import { Item, ItemConfig } from "./Item";
+import { Item, type ItemConfig } from "./Item";
 
 export type IdOrItem = string | Item;
 
@@ -31,12 +31,14 @@ export class Items {
     return this.itemById.has(id);
   }
 
-  get(id: string) {
-    if (!this.has(id)) {
+  get(id: string): Item {
+    const item = this.itemById.get(id);
+
+    if (!item) {
       throw new Error("Item not defined");
     }
 
-    return this.itemById.get(id);
+    return item;
   }
 
   remove(idOrItem: IdOrItem) {

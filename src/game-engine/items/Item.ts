@@ -10,7 +10,7 @@ type ItemAttributes = {
 };
 
 type ItemEvents = {
-  [key: string]: (...args: unknown[]) => void;
+  [key: string]: (...args: any[]) => void;
 };
 
 type ItemStates = {
@@ -45,7 +45,6 @@ export class Item {
   private _left: number;
   private _top: number;
   private _angle: [number, number, number];
-  readonly image: string;
 
   constructor(game: Game, data: ItemConfig) {
     const { id, position, shape, attributes = {}, events = {}, states = {} } = data;
@@ -90,7 +89,7 @@ export class Item {
 
   set shape(value: ItemShape) {
     this._shape = value;
-    this.element.querySelector("polygon").setAttribute("points", this.shapeToPoints());
+    this.element.querySelector("polygon")!.setAttribute("points", this.shapeToPoints());
   }
 
   get width() {
@@ -139,7 +138,7 @@ export class Item {
     x *= this.game.sizeFactor;
     y *= this.game.sizeFactor;
 
-    this.element.querySelector("polygon").setAttribute("transform", `rotate(${angle} ${x} ${y})`);
+    this.element.querySelector("polygon")!.setAttribute("transform", `rotate(${angle} ${x} ${y})`);
   }
 
   destroy() {
@@ -147,9 +146,7 @@ export class Item {
   }
 
   private render({ image, classes = [] }: ItemAttributes = {}) {
-    if (this.game.images.get(image)) {
-      image = this.game.images.get(image);
-    }
+    image = (image && this.game.images.get(image)) || image;
 
     const g = createSvgElement("g");
     const polygon = createSvgElement("polygon", { points: this.shapeToPoints() });
@@ -207,7 +204,7 @@ export class Item {
   }
 
   private updateCoords() {
-    const polygon = this.element.querySelector("polygon");
+    const polygon = this.element.querySelector("polygon")!;
     const pattern = this.element.querySelector("pattern");
 
     polygon.setAttribute("points", this.shapeToPoints());
@@ -219,7 +216,7 @@ export class Item {
       const width = this.width * ratio;
       const height = this.height * ratio;
 
-      const image = pattern.querySelector("image");
+      const image = pattern.querySelector("image")!;
 
       pattern.setAttribute("x", String(left));
       pattern.setAttribute("y", String(top));

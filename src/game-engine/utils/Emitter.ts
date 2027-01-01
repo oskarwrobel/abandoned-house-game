@@ -1,7 +1,7 @@
-export type Callback = (arg0: EventInfo, ...args: unknown[]) => void;
+export type Callback = (arg0: EventInfo, ...args: any[]) => void;
 
 export class Emitter {
-  _events: Map<string, Callback[]>;
+  _events?: Map<string, Callback[]>;
 
   on(eventName: string, callback: Callback) {
     this._events ??= new Map();
@@ -12,7 +12,7 @@ export class Emitter {
   }
 
   off(eventName: string, callback: Callback) {
-    if (!this._events.has(eventName)) {
+    if (!this._events?.has(eventName)) {
       return;
     }
 
@@ -21,7 +21,7 @@ export class Emitter {
       return;
     }
 
-    const callbacks = this._events.get(eventName).filter((cb: Callback) => cb !== callback);
+    const callbacks = this._events.get(eventName)!.filter((cb: Callback) => cb !== callback);
 
     if (!callbacks.length) {
       this._events.delete(eventName);

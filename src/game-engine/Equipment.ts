@@ -1,5 +1,5 @@
 import { Game } from "game-engine/Game";
-import { IdOrItem, Item } from "game-engine/items";
+import { type IdOrItem, Item } from "game-engine/items";
 
 import { createSvgElement } from "./utils";
 
@@ -114,8 +114,6 @@ export class Equipment {
         item.top = paddingV;
         item.left = leftPositionInEquipment;
       }
-
-      leftPositionInEquipment = null;
     };
 
     item.element.addEventListener("click", dragItem);

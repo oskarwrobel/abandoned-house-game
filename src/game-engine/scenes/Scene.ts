@@ -1,5 +1,5 @@
 import { Game } from "game-engine/Game";
-import { IdOrItem, ItemConfig } from "game-engine/items";
+import { type IdOrItem, type ItemConfig } from "game-engine/items";
 
 import { BackButton } from "../../game/items/BackButton";
 import { createSvgElement, Emitter, mix } from "../utils";
@@ -27,7 +27,7 @@ export class Scene {
     return item;
   }
 
-  addItem(idOrItem: IdOrItem, position: { left: number; top: number }) {
+  addItem(idOrItem: IdOrItem, position?: { left: number; top: number }) {
     const item = typeof idOrItem === "string" ? this.game.items.get(idOrItem) : idOrItem;
 
     item.element.remove();
@@ -54,9 +54,7 @@ export class Scene {
   private render({ id, image }: SceneConfig) {
     const element = createSvgElement("svg");
 
-    if (this.game.images.get(image)) {
-      image = this.game.images.get(image);
-    }
+    image = this.game.images.get(image) || image;
 
     element.id = `scene-${id}`;
     element.classList.add("scene");

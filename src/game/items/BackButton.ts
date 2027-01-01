@@ -1,6 +1,6 @@
 import { Game } from "game-engine/Game";
 import { Item } from "game-engine/items/Item";
-import { IdOrScene } from "game-engine/scenes";
+import { type IdOrScene } from "game-engine/scenes";
 
 type BackButtonConfig = {
   id: string;

@@ -1,6 +1,6 @@
 import { Game } from "game-engine/Game";
-import { IdOrItem } from "game-engine/items";
-import { Item, ItemConfig } from "game-engine/items/Item";
+import { type IdOrItem } from "game-engine/items";
+import { Item, type ItemConfig } from "game-engine/items/Item";
 import { EventInfo } from "game-engine/utils";
 
 export type DoorConfig = ItemConfig & {
@@ -27,7 +27,7 @@ export class Door extends Item {
 
           if (!this.states.isLocked) {
             game.sounds.play("doorOpen");
-            game.scenes.show(target);
+            game.scenes.show(target!);
           } else {
             game.sounds.play("doorLocked");
           }

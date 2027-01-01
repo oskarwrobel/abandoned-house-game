@@ -2,7 +2,7 @@ import { Game } from "game-engine/Game";
 import { Scene } from "game-engine/scenes";
 import { wait } from "game-engine/utils";
 
-import { Door, DoorConfig } from "../../items/Door";
+import { Door, type DoorConfig } from "../../items/Door";
 
 export default class Hall extends Scene {
   static create(game: Game) {

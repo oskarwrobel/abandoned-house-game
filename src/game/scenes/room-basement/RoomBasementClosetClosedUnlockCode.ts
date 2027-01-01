@@ -10,7 +10,7 @@ export default class RoomBasementClosetClosedUnlockKey extends Scene {
   checking = false;
   digits: Item[] = [];
 
-  createKeyItem({ value, top, left }: { value: number; top: number; left: number }) {
+  createKeyItem({ value, top, left }: { value: number | null; top: number; left: number }) {
     return this.createItem({
       id: `room-basement-closet-unlock-key-${value}`,
       attributes: {

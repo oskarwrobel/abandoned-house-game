@@ -1,18 +1,9 @@
-"use strict";
-
-/* eslint-env node */
-
-import path from "path";
+import { fileURLToPath, URL } from "node:url";
 import { defineConfig } from "vite";
-import { createHtmlPlugin } from "vite-plugin-html";
 import svgo from "vite-plugin-svgo";
 
 export default defineConfig({
   plugins: [
-    createHtmlPlugin({
-      entry: "/src/main.ts",
-      template: "public/index.html",
-    }),
     svgo({
       multipass: true,
       plugins: [
@@ -35,12 +26,13 @@ export default defineConfig({
       ],
     }),
   ],
+  build: {
+    // Game assets are imported with ?url and must stay files, as in the previous build.
+    assetsInlineLimit: 0,
+  },
   resolve: {
     alias: {
-      "game-engine": path.resolve(__dirname, "src", "game-engine"),
+      "game-engine": fileURLToPath(new URL("./src/game-engine", import.meta.url)),
     },
-  },
-  define: {
-    ANALYTICS: JSON.stringify(process.env.ANALYTICS),
   },
 });

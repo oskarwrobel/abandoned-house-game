@@ -32,7 +32,7 @@ export class Sounds {
 
     const src = audioContext.createBufferSource();
 
-    src.buffer = this.sounds.get(name);
+    src.buffer = this.sounds.get(name)!;
 
     const gain = audioContext.createGain();
 
